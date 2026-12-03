@@ -1,13 +1,22 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
-import { Red_Hat_Display } from "next/font/google";
+import { Red_Hat_Display, Red_Hat_Mono } from "next/font/google";
+import { BotanicalAtmosphere } from "@/components/ui/botanical-atmosphere";
 import "./globals.css";
 
 const redHatDisplay = Red_Hat_Display({
   variable: "--font-red-hat-display",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
+
+const redHatMono = Red_Hat_Mono({
+  variable: "--font-red-hat-mono",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}}catch(_){}})();`;
 
 const title = "Darío Martínez Kostyuk (Vukio) | Linktree - Rust, Kubernetes y Linux";
 const description =
@@ -56,8 +65,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "only light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09100c" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
@@ -66,28 +78,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body className={`${redHatDisplay.variable} antialiased`}>
-        <div className="area" aria-hidden="true">
-          <ul className="circles">
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-          </ul>
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${redHatDisplay.variable} ${redHatMono.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="relative flex min-h-dvh flex-col overflow-x-hidden bg-canvas font-sans text-foreground">
+        <BotanicalAtmosphere />
+        <div className="relative z-10 flex min-h-dvh flex-1 flex-col">
+          {children}
         </div>
-        {children}
       </body>
     </html>
   );
