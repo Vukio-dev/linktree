@@ -41,9 +41,7 @@ const LinkButton: React.FC<LinkButtonProps> = ({
 }) => {
   const brandFill = color || variantFillMap[variant ?? "default"];
   const isMailto = href.startsWith("mailto:");
-  const linkAttrs = isMailto
-    ? {}
-    : { target: "_blank", rel: "me noopener noreferrer" };
+  const linkAttrs = isMailto ? {} : { rel: "me" };
 
   let iconToShow: React.ReactNode;
   if (icon) {
