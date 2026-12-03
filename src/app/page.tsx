@@ -121,8 +121,7 @@ export default function Home() {
             <Button
               variant="primary-radial"
               href={PORTFOLIO_URL}
-              target="_blank"
-              rel="me noopener noreferrer"
+              rel="me"
               className="min-h-[3.25rem] w-full rounded-[12px] px-5 py-2.5 text-[1.03125rem] font-semibold"
             >
               Portfolio
