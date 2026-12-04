@@ -13,7 +13,7 @@ const CONTACT_EMAIL = "dariomartk@gmail.com";
 const socialLinks = {
   linkedin:
     "https://www.linkedin.com/in/dar%C3%ADo-mart%C3%ADnez-kostyuk-931994330/",
-  github: "https://github.com/000Volk000",
+  github: "https://github.com/Vukio-dev",
   twitter: "https://x.com/000Volk000",
   bluesky: "https://bsky.app/profile/vukio.dev",
 };

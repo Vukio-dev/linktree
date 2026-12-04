@@ -8,8 +8,8 @@ on:
 
 env:
   DOCKER_BUILDKIT: 1
-  IMAGE_NAME: ghcr.io/000volk000/linktree
-  CHARTS_REPOSITORY: 000volk000/charts
+  IMAGE_NAME: ghcr.io/vukio-dev/linktree
+  CHARTS_REPOSITORY: Vukio-dev/charts
   CHARTS_DIRECTORY: linktree
 
 jobs:
