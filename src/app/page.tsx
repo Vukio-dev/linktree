@@ -11,10 +11,9 @@ const PORTFOLIO_URL = "https://vukio.dev";
 const CONTACT_EMAIL = "dariomartk@gmail.com";
 
 const socialLinks = {
-  linkedin:
-    "https://www.linkedin.com/in/dar%C3%ADo-mart%C3%ADnez-kostyuk-931994330/",
+  linkedin: "https://www.linkedin.com/in/vukio",
   github: "https://github.com/Vukio-dev",
-  twitter: "https://x.com/000Volk000",
+  twitter: "https://x.com/Vukio_dev",
   bluesky: "https://bsky.app/profile/vukio.dev",
 };
 
